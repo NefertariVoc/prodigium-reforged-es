@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prodigium Reforged — Servidor Minecraft en Español</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --bg-card: #121824;
+      --bg-card-2: #172030;
+      --border: #25324a;
+      --gold: #f5b942;
+      --gold-dim: #c98f24;
+      --emerald: #2ee59d;
+      --emerald-dim: #1ba870;
+      --purple: #9b6dff;
+      --text: #e8eef7;
+      --muted: #93a4bd;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(46, 229, 157, 0.14), transparent 60%),
+        radial-gradient(ellipse 60% 40% at 85% 15%, rgba(155, 109, 255, 0.12), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 28px 20px 72px;
+    }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 46px 24px 36px;
+      border-radius: 22px;
+      background: linear-gradient(160deg, rgba(23, 32, 48, 0.92), rgba(14, 19, 30, 0.95));
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(245, 185, 66, 0.13), transparent 55%);
+      pointer-events: none;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(11, 14, 20, 0.7);
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .pill.green { border-color: rgba(46, 229, 157, 0.4); color: var(--emerald); }
+    .pill.gold { border-color: rgba(245, 185, 66, 0.45); color: var(--gold); }
+    .pill.purple { border-color: rgba(155, 109, 255, 0.45); color: #c4a8ff; }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.1rem, 5vw, 3.3rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      background: linear-gradient(180deg, #fff5d6 0%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      max-width: 650px;
+      margin: 0 auto 26px;
+      font-size: 1.02rem;
+    }
+
+    /* IP BOX */
+    .ip-box {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: #090d13;
+      border: 1px solid rgba(46, 229, 157, 0.45);
+      border-radius: 14px;
+      padding: 10px 12px 10px 20px;
+      box-shadow: 0 0 28px rgba(46, 229, 157, 0.12);
+    }
+
+    .ip-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      display: block;
+      text-align: left;
+    }
+
+    .ip-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.03em;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.94rem;
+      padding: 12px 20px;
+      border-radius: 11px;
+      text-decoration: none;
+      transition: transform 0.14s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-dim));
+      color: #062116;
+      box-shadow: 0 8px 20px rgba(46, 229, 157, 0.25);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+      color: #1f1402;
+      box-shadow: 0 8px 20px rgba(245, 185, 66, 0.25);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.08); }
+
+    /* SECTIONS */
+    .section {
+      margin-top: 34px;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.45rem;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff3d1;
+    }
+
+    .section-title span.num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      background: rgba(245, 185, 66, 0.15);
+      color: var(--gold);
+      border: 1px solid rgba(245, 185, 66, 0.35);
+      padding: 3px 9px;
+      border-radius: 8px;
+    }
+
+    /* DOWNLOAD GRID */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .card.highlight {
+      border-color: rgba(46, 229, 157, 0.45);
+      background: linear-gradient(180deg, rgba(46, 229, 157, 0.06), var(--bg-card));
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .meta-list {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: #b7c5da;
+    }
+
+    .meta-list li::before {
+      content: "✓ ";
+      color: var(--emerald);
+      font-weight: 700;
+    }
+
+    /* TABS */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .tab-btn:hover { color: #fff; border-color: #3d5175; }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(245, 185, 66, 0.2), rgba(245, 185, 66, 0.08));
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .tab-panel {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .tab-panel.active { display: block; }
+
+    .steps {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+      counter-reset: step;
+    }
+
+    .steps li {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 14px;
+      align-items: start;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(11, 14, 20, 0.55);
+      border: 1px solid rgba(37, 50, 74, 0.7);
+    }
+
+    .steps li::before {
+      content: counter(step);
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: rgba(46, 229, 157, 0.14);
+      color: var(--emerald);
+      border: 1px solid rgba(46, 229, 157, 0.35);
+    }
+
+    .steps strong { color: #fff; }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85em;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: #ffe299;
+    }
+
+    .tip {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(155, 109, 255, 0.1);
+      border: 1px solid rgba(155, 109, 255, 0.35);
+      font-size: 0.91rem;
+      color: #d8cbff;
+    }
+
+    /* FINAL STEP CARD */
+    .final-box {
+      background: linear-gradient(135deg, rgba(46, 229, 157, 0.08), rgba(18, 24, 36, 0.95));
+      border: 1px solid rgba(46, 229, 157, 0.35);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    /* SPECS */
+    .specs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+
+    .spec {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .spec .k {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .spec .v {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: #fff;
+      margin-top: 2px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--emerald);
+      color: #052014;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 99;
+    }
+
+    #toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HERO -->
+    <header class="hero">
+      <div class="pill-row">
+        <span class="pill green">● Minecraft 1.20.1 (Forge 47.4.0)</span>
+        <span class="pill gold">★ Premium &amp; No-Premium</span>
+        <span class="pill purple">✦ Traducido al Español</span>
+      </div>
+      <h1>PRODIGIUM REFORGED</h1>
+      <p class="subtitle">
+        Servidor RPG inspirado en Terraria con jefes, árboles de habilidades, mazmorras y progresión épica —
+        <strong>con misiones, tooltips y 134 mods traducidos al Español.</strong>
+      </p>
+
+      <div class="ip-box">
+        <div>
+          <span class="ip-label">IP del Servidor (Puerto 25565)</span>
+          <span class="ip-value" id="server-ip">158.101.17.244</span>
+        </div>
+        <button class="btn btn-emerald" onclick="copyIP()">📋 Copiar IP</button>
+      </div>
+    </header>
+
+    <!-- DESCARGAS -->
+    <section class="section">
+      <h2 class="section-title"><span class="num">01</span> Descargas necesarias</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div>
+            <h3>📦 Modpack Prodigium Reforged</h3>
+            <p>Descargá la última versión para <strong>Minecraft 1.20.1 (Forge 47.4.0)</strong> desde CurseForge oficial.</p>
+            <ul class="meta-list">
+              <li>Versión del juego: Minecraft 1.20.1</li>
+              <li>Mod Loader: Forge 47.4.0 (Java 17)</li>
+              <li>RAM recomendada: 6 GB a 8 GB</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-gold" href="https://www.curseforge.com/minecraft/modpacks/prodigium-reforged/files" target="_blank" rel="noopener">
+              ⬇ Descargar en CurseForge
+            </a>
+          </div>
+        </div>
+
+        <div class="card highlight">
+          <div>
+            <h3>🇪🇸 Pack de Traducción al Español</h3>
+            <p>Traducción hecha a medida con terminología oficial de Minecraft. Compatible con <strong>Español (España y Latam/México)</strong>.</p>
+            <ul class="meta-list">
+              <li>16.616 textos de los 134 mods sin español</li>
+              <li>Tooltips de armas, curios y NPCs en JEI</li>
+              <li>988 textos de misiones FTB Quests (ya en el server)</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-emerald" href="./downloads/ENVIAR-A-AMIGOS-Prodigium-ES.zip" download>
+              ⬇ Descargar Traducción Completa (.zip)
+            </a>
+            <a class="btn btn-outline" href="./downloads/Prodigium-Reforged-ES.zip" download>
+              Solo Resource Pack
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTALACION -->
+    <section class="section">
+      <h2 class="section-title"><span class="num">02</span> Cómo instalar según tu Launcher</h2>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" onclick="openTab('sklauncher', this)">🏴‍☠️ SKLauncher (No-Premium)</button>
+        <button class="tab-btn" onclick="openTab('curseforge', this)">🔥 CurseForge App (Legal — Más fácil)</button>
+        <button class="tab-btn" onclick="openTab('modrinth', this)">🟢 Modrinth App (Legal)</button>
+      </div>
+
+      <!-- TAB SKLAUNCHER -->
+      <div id="tab-sklauncher" class="tab-panel active">
+        <ol class="steps">
+          <li>
+            <div>
+              <strong>Instalá Java 17 y SKLauncher:</strong> Descargá <a href="https://skmedix.pl/" target="_blank" rel="noopener" style="color:var(--emerald)">SKLauncher</a> y creá tu cuenta <strong>Sin conexión / Offline</strong> con el nick que quieras usar en el servidor.
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Instalá Forge 1.20.1 (47.4.0):</strong> Descargá el instalador de <a href="https://files.minecraftforge.net/net/minecraftforge/forge/index_1.20.1.html" target="_blank" rel="noopener" style="color:var(--emerald)">Forge 1.20.1 (47.4.0)</a>, abrilo con doble clic y elegí <strong>Install Client</strong>.
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Creá una instalación limpia en SKLauncher:</strong> En <em>Instalaciones → Nueva</em> elegí versión <code>release 1.20.1-forge-47.4.0</code>, poné una carpeta propia (ej: <code>.minecraft/prodigium</code>) y en <em>Más opciones → Argumentos JVM</em> cambiá <code>-Xmx2G</code> a <code>-Xmx8G</code> (o <code>-Xmx6G</code> si tenés 8–12 GB de RAM).
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Copiá los archivos del modpack:</strong> Descargá el modpack (podés bajarlo con CurseForge App sin cuenta premium o pedirle a un amigo las carpetas <code>mods</code>, <code>config</code>, <code>defaultconfigs</code>, <code>kubejs</code>, <code>scripts</code> y <code>resourcepacks</code>) y pegalas dentro de la carpeta de tu instalación de SKLauncher.
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Instalala traducción al Español:</strong> Descomprimí <code>ENVIAR-A-AMIGOS-Prodigium-ES.zip</code> dentro de esa misma carpeta de la instalación. Si Windows pregunta por reemplazar archivos en <code>kubejs</code>, dale a <strong>Sí a todo</strong>.
+            </div>
+          </li>
+        </ol>
+        <div class="tip">
+          💡 <strong>Tip rápido para No-Premium:</strong> Si no querés mover carpetas a mano, podés usar <strong>Prism Launcher (versión offline)</strong> o <strong>ATLauncher</strong>, que descargan Prodigium Reforged de CurseForge en 1 clic, y luego solo descomprimís <code>ENVIAR-A-AMIGOS-Prodigium-ES.zip</code> en la carpeta de la instancia.
+        </div>
+      </div>
+
+      <!-- TAB CURSEFORGE -->
+      <div id="tab-curseforge" class="tab-panel">
+        <ol class="steps">
+          <li>
+            <div>
+              <strong>Instalá CurseForge App:</strong> Descargala desde <a href="https://www.curseforge.com/download/app" target="_blank" rel="noopener" style="color:var(--gold)">curseforge.com/download/app</a> (versión <em>Standalone</em> recomendada).
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Buscá e instalá el modpack:</strong> Entrá en <em>Minecraft → Browse Modpacks</em>, buscá <strong>Prodigium Reforged</strong> y dale a <strong>Install</strong> (asegurate de que sea la última versión para <strong>1.20.1</strong>).
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Asigná RAM suficiente:</strong> En CurseForge → <em>Settings (rueda abajo a la izquierda) → Game Specific → Minecraft</em> → subí la memoria asignada a <strong>6144 MB (6 GB)</strong> u <strong>8192 MB (8 GB)</strong>.
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Instalá la traducción al Español:</strong> Hacé clic derecho sobre <strong>Prodigium Reforged</strong> → <strong>Open Folder</strong> (Abrir carpeta) y descomprimí ahí adentro <code>ENVIAR-A-AMIGOS-Prodigium-ES.zip</code> (reemplazar archivos en <code>kubejs</code> → <strong>Sí a todo</strong>).
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Dale a Play:</strong> Iniciá sesión con tu cuenta de Microsoft en el launcher oficial que se abre y ¡adentro!
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <!-- TAB MODRINTH -->
+      <div id="tab-modrinth" class="tab-panel">
+        <ol class="steps">
+          <li>
+            <div>
+              <strong>Descargá el modpack primero en CurseForge App:</strong> Como Prodigium Reforged es exclusivo de CurseForge, Modrinth App no permite subir su <code>.zip</code> directamente (solo acepta <code>.mrpack</code>). Instalalo en 1 clic en CurseForge App primero.
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Importalo en Modrinth App:</strong> Tocá el botón <strong><code>+</code></strong> (barra izquierda) → bajá a la última opción <strong><code>Import instance</code></strong> → elegí <strong>CurseForge</strong> → seleccioná <strong>Prodigium Reforged</strong>.
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Asigná RAM:</strong> Entrá a la instancia → rueda de <em>Settings → Java and memory</em> → marcá memoria personalizada y poné <strong>6144 MB – 8192 MB</strong>.
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Instalá la traducción al Español:</strong> En la instancia tocá el ícono de carpeta (<strong>Open folder</strong>, arriba a la derecha) y descomprimí adentro <code>ENVIAR-A-AMIGOS-Prodigium-ES.zip</code> (reemplazar en <code>kubejs</code> → <strong>Sí a todo</strong>).
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>¡Listo!</strong> Tocá <strong>Play</strong> desde Modrinth App.
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- PASO FINAL EN EL JUEGO -->
+    <section class="section">
+      <h2 class="section-title"><span class="num">03</span> Activar Español y entrar al Servidor</h2>
+      <div class="final-box">
+        <ol class="steps">
+          <li>
+            <div>
+              <strong>Poné el juego en Español:</strong> En el menú principal entrá a <em>Options → Language</em> y elegí <strong>Español (España)</strong> o <strong>Español (México)</strong>.
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Activá el Resource Pack de traducción:</strong> Entrá a <em>Opciones → Paquetes de recursos</em>, pasá <code>Prodigium-Reforged-ES.zip</code> a la columna derecha (arriba de todo) y dale a <strong>Hecho</strong>.
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Conectate al servidor:</strong> Entrá a <em>Multijugador → Añadir servidor</em>, pegá la IP <code>158.101.17.244</code> y ¡a jugar! Las misiones (FTB Quests) ya salen en español automáticamente al entrar.
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- REQUISITOS -->
+    <section class="section">
+      <h2 class="section-title"><span class="num">04</span> Ficha técnica del Servidor</h2>
+      <div class="specs">
+        <div class="spec"><div class="k">IP / Puerto</div><div class="v">158.101.17.244:25565</div></div>
+        <div class="spec"><div class="k">Versión</div><div class="v">MC 1.20.1 · Forge 47.4.0</div></div>
+        <div class="spec"><div class="k">Acceso</div><div class="v">Premium &amp; No-Premium</div></div>
+        <div class="spec"><div class="k">RAM recomendada PC</div><div class="v">6 GB – 8 GB (Java 17)</div></div>
+      </div>
+    </section>
+
+    <footer>
+      Prodigium Reforged — Servidor privado de amigos · Traducción completa al Español incluida.
+    </footer>
+  </div>
+
+  <div id="toast">✓ IP copiada: 158.101.17.244</div>
+
+  <script>
+    function copyIP() {
+      const ip = document.getElementById('server-ip').textContent.trim();
+      navigator.clipboard.writeText(ip).then(() => {
+        const toast = document.getElementById('toast');
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2200);
+      });
+    }
+
+    function openTab(id, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>
